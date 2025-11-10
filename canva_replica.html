@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canva Replica - Final Project Submission</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;500;700&display=swap');
+
+        :root {
+            --gradient-start: #4f009a;
+            --gradient-end: #2b6de8;
+            --btn-signup-bg: #8234e9;
+            --text-light: #fff;
+            --text-dark: #333;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(160deg, var(--gradient-start), var(--gradient-end)) no-repeat;
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1300px;
+            padding: 0 24px;
+            margin: 0 auto;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        /* --- Header --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            width: 100%;
+            z-index: 10;
+        }
+
+        .logo {
+            font-family: 'Pacifico', cursive;
+            font-size: 34px;
+            font-weight: normal;
+        }
+
+        .main-nav, .auth-buttons {
+            display: none; /* Mobile-first: hidden */
+        }
+
+        .hamburger-menu {
+            display: block;
+            cursor: pointer;
+        }
+
+        .hamburger-menu div {
+            width: 25px;
+            height: 3px;
+            background-color: white;
+            margin: 5px 0;
+            transition: 0.4s;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding-bottom: 150px;
+            z-index: 1;
+            width: 100%;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 8vw, 5.2rem);
+            font-weight: 700; /* Elegant bold */
+            margin: 0 0 20px 0;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+        }
+
+        .hero p {
+            font-size: clamp(1.1rem, 3vw, 1.25rem);
+            font-weight: 400; /* Regular weight for subtext */
+            max-width: 580px;
+            margin: 0 0 35px 0;
+            line-height: 1.6;
+        }
+
+        .cta-buttons {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+        }
+
+        .btn {
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+            white-space: nowrap;
+        }
+        
+        .header-btn {
+            padding: 8px 22px;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        .btn-main {
+            padding: 16px 32px;
+            font-size: 18px;
+            border-radius: 8px; /* Exact button roundness */
+            width: 100%;
+            max-width: 350px;
+        }
+
+        .btn-signup { background-color: var(--btn-signup-bg); color: var(--text-light); }
+        .btn-login { background-color: var(--text-light); color: var(--text-dark); }
+        .btn-start { background-color: var(--text-light); color: var(--text-dark); }
+        .btn-explore { background-color: rgba(255, 255, 255, 0.15); color: var(--text-light); border: 1px solid rgba(255, 255, 255, 0.5); }
+
+        /* --- Graphics --- */
+        .bottom-graphics {
+            display: none;
+        }
+
+        /* --- Tablet Styles --- */
+        @media (min-width: 768px) {
+            .container { padding: 0 32px; }
+            .hamburger-menu { display: none; }
+            .main-nav, .auth-buttons { display: flex; align-items: center; }
+            .main-nav ul { list-style: none; display: flex; gap: 30px; margin: 0; padding: 0; }
+            .main-nav a { color: var(--text-light); text-decoration: none; font-size: 16px; font-weight: 500; }
+            .auth-buttons { gap: 15px; }
+            .cta-buttons { flex-direction: row; gap: 20px; width: auto; }
+            .btn-main { width: auto; max-width: none; }
+            .btn-start { padding: 16px 40px; }
+            .btn-explore { padding: 16px 35px; }
+            .hero { padding-bottom: 200px; }
+            .bottom-graphics {
+                display: block;
+                position: absolute;
+                bottom: 0; left: 0; right: 0;
+                width: 100%; height: 25vh; min-height: 200px;
+                z-index: 0;
+            }
+            .graphic { position: absolute; will-change: transform; }
+            .t-block { left: 15%; bottom: 20%; width: clamp(40px, 5vw, 55px); transform: rotate(-15deg); }
+            .grad-cap { right: 10%; bottom: 25%; width: clamp(80px, 10vw, 110px); transform: rotate(10deg); }
+            .abstract-shape-1 { left: 50%; bottom: -15%; width: clamp(90px, 12vw, 120px); transform: translateX(-50%) rotate(25deg); opacity: 0.8; }
+            .abstract-shape-2 { left: 30%; bottom: 10%; width: clamp(45px, 6vw, 60px); transform: rotate(10deg); opacity: 0.7; }
+        }
+
+        /* --- Desktop Styles --- */
+        @media (min-width: 1024px) {
+            .hero h1 { font-size: clamp(4.5rem, 8vw, 5.25rem); }
+            .main-nav ul { gap: 35px; }
+        }
+
+        /* --- Large Desktop Styles --- */
+        @media (min-width: 1440px) {
+            .container { padding: 0 48px; }
+            .hero h1 { margin-top: -50px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="logo">Canva</div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#">Design</a></li>
+                    <li><a href="#">Product</a></li>
+                    <li><a href="#">Plans</a></li>
+                    <li><a href="#">Business</a></li>
+                    <li><a href="#">Education</a></li>
+                    <li><a href="#">Help</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <a href="#" class="btn header-btn btn-signup">Sign up</a>
+                <a href="#" class="btn header-btn btn-login">Log in</a>
+            </div>
+            <div class="hamburger-menu">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+        </header>
+
+        <main class="hero">
+            <h1>A new era<br>of imagination</h1>
+            <p>Discover a whole new world of skills and tools designed to put your imagination to work.</p>
+            <div class="cta-buttons">
+                <a href="#" class="btn btn-main btn-start">Start designing for free</a>
+                <a href="#" class="btn btn-main btn-explore">Explore our launches</a>
+            </div>
+        </main>
+        
+        <div class="bottom-graphics">
+            <svg class="graphic t-block" viewBox="0 0 60 60">
+                <defs><linearGradient id="t-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#d3d3d3;stop-opacity:1" /><stop offset="100%" style="stop-color:#a9a9a9;stop-opacity:1" /></linearGradient></defs>
+                <rect width="60" height="60" rx="8" fill="url(#t-grad)"/><text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" font-family="Poppins, sans-serif" font-size="35" font-weight="500" fill="#fff">T</text>
+            </svg>
+            <svg class="graphic grad-cap" viewBox="0 0 100 60">
+                <path d="M0 25 L50 5 L100 25 L50 45 Z" fill="#a053e6"/><path d="M15 28 L15 45 L50 58 L85 45 L85 28 L50 41 Z" fill="#8234e9"/><path d="M88 23 L95 23 L95 43 L88 43 Z" fill="#f1c40f" transform="rotate(10 91.5 33)"/>
+            </svg>
+            <svg class="graphic abstract-shape-1" viewBox="0 0 80 80">
+                <defs><linearGradient id="abs1-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#2b6de8;stop-opacity:1" /><stop offset="100%" style="stop-color:#4f009a;stop-opacity:1" /></linearGradient></defs>
+                <path d="M0 20 L40 0 L80 20 L40 40 Z" fill="url(#abs1-grad)" /><path d="M0 20 L0 60 L40 80 L40 40 Z" fill="#3498db" /><path d="M80 20 L80 60 L40 80 L40 40 Z" fill="#2980b9" />
+            </svg>
+            <svg class="graphic abstract-shape-2" viewBox="0 0 50 50">
+                 <defs><linearGradient id="abs2-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#e96443;stop-opacity:1" /><stop offset="100%" style="stop-color:#904e95;stop-opacity:1" /></linearGradient></defs>
+                <path d="M0 25 C0 11.19 11.19 0 25 0 C38.81 0 50 11.19 50 25 C50 38.81 38.81 50 25 50 C11.19 50 0 38.81 0 25 Z" fill="url(#abs2-grad)"/>
+            </svg>
+        </div>
+    </div>
+</body>
+</html>
